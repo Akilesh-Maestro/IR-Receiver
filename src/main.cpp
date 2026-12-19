@@ -1,6 +1,9 @@
 #include <Arduino.h>
+
 #define IN 15
-volatile bool SH=0;       
+
+volatile bool SH=0; //Voliatile bool SL=0;
+       
 volatile bool SL=0;       
 volatile bool AD=0;       
 volatile bool IAD=0;      
@@ -167,6 +170,8 @@ void IRAM_ATTR Detected()
       FC=1;
   }
 }
+
+
 void setup() 
 {
   Serial.begin(115200);
@@ -194,5 +199,8 @@ void loop()
       Serial.println("Error in transmission");
     }
   zero();
+
   }
+
 }
+// this code is for decoding NEC protocol IR signals. It uses an interrupt to detect changes on the input pin connected to the IR receiver. The code measures the timing of the pulses to determine the address and command sent by the remote control. If the received address and command are valid (i.e., they match their inverted counterparts), it prints them to the Serial Monitor. Otherwise, it indicates an error in transmission.
