@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #define IN 15
-#define LED 2
 volatile bool SH=0;       
 volatile bool SL=0;       
 volatile bool AD=0;       
@@ -160,7 +159,6 @@ void IRAM_ATTR Detected()
 void setup() 
 {
   Serial.begin(115200);
-  pinMode(LED,OUTPUT);
   pinMode(IN,INPUT);
   attachInterrupt(digitalPinToInterrupt(IN),Detected,CHANGE);
 }
