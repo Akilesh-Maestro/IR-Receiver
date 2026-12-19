@@ -3,7 +3,7 @@
 #define IN 15
 
 volatile bool SH=0; //Voliatile bool SL=0;
-       
+
 volatile bool SL=0;       
 volatile bool AD=0;       
 volatile bool IAD=0;      
@@ -19,6 +19,7 @@ volatile uint8_t Invert_address=0;
 volatile uint8_t command=0;
 volatile uint8_t Invert_command=0;
 volatile bool led=0;
+// pull
 void zero()
 {
   SH=0;
