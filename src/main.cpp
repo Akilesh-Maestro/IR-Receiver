@@ -7,6 +7,7 @@ volatile bool IAD=0;
 volatile bool CM=0;       
 volatile bool ICM=0;
 volatile bool DS=0; 
+volatile bool FC=0; 
 volatile bool isFirst=0;  
 volatile unsigned long longMillis = 0;
 volatile unsigned long previousMillis = 0;
@@ -24,6 +25,7 @@ void zero()
   IAD=0;
   CM=0;
   ICM=0;
+  FC=0;
   isFirst=0;
   address=0;
   Invert_address=0;
@@ -74,6 +76,7 @@ void IRAM_ATTR Detected()
     }
     else if(micros()-previousMillis>=560&&DS)
     {
+      previousMillis = micros();
       i++;
       DS=0;
     }
@@ -98,6 +101,7 @@ void IRAM_ATTR Detected()
     }
     else if(micros()-previousMillis>=560&&DS)
     {
+      previousMillis = micros();
       i++;
       DS=0;
     }
@@ -122,6 +126,7 @@ void IRAM_ATTR Detected()
     }
     else if(micros()-previousMillis>=560&&DS)
     {
+      previousMillis = micros();
       i++;
       DS=0;
     }
@@ -146,6 +151,7 @@ void IRAM_ATTR Detected()
     }
     else if(micros()-previousMillis>=560&&DS)
     {
+      previousMillis = micros();
       i++;
       DS=0;
     }
@@ -154,6 +160,11 @@ void IRAM_ATTR Detected()
       ICM=1;
       i=0;
     }
+  }
+  else if(ICM)
+  {
+    if(micros()-previousMillis>=560&&!DS)
+      FC=1;
   }
 }
 void setup() 
@@ -165,7 +176,7 @@ void setup()
 
 void loop() 
 {
-  if(ICM)
+  if(FC)
   {
     if((address ^ Invert_address) == 0xFF &&(command ^ Invert_command) == 0xFF)
     {
